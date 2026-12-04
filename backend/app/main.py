@@ -317,15 +317,13 @@ def respond(body: Action):
                         fallback_reason="verified_challenge",
                     )
             elif (intent == "diagnosis" and not root_entry(body.value)) or re.search(
-                r"\b(?:which|what)\s+(?:notebook\s+)?(?:line|step)\s+(?:is|was|went)\s+(?:wrong|incorrect)\b|\bwhere\s+did\s+i\s+(?:go|gp)\s+wrong\b",
+                r"\b(?:which|what)\s+(?:notebook\s+)?(?:line|step)\s+(?:is|was|went)\s+(?:wrong|incorrect)\b|\bwhere\s+did\s+i\s+(?:go|gp)\s+wrong\b|\bwhat(?:\s+is|[’\x27]s)\s+wrong\s+(?:in|with)\s+my\s+(?:solution|work)\b",
                 body.value,
                 re.I,
             ):
-                lines = snapshot.main_line_numbers()
-                index = snapshot.result.get("first_error")
-                if index:
-                    visible_line = lines[index - 1]
-                    written = snapshot.reading.steps[visible_line - 1].text
+                advice["intervention"] = "question"
+                visible_line, written = snapshot.visible_error()
+                if visible_line:
                     prefix = (
                         f"Pehli galti solution ki line {visible_line} par hai: {written}."
                         if snapshot.language == "hinglish"
@@ -343,14 +341,17 @@ def respond(body: Action):
                         if snapshot.language == "hinglish"
                         else "I can’t verify which line is wrong from this reading."
                     )
-                if advice["source"] == "unavailable":
+                if advice["source"] == "unavailable" or (
+                    not visible_line and (intent == "diagnosis" or advice.get("activity_intro"))
+                ):
                     advice.update(
                         message=prefix,
+                        activity_intro=False,
                         source="verified",
                         fallback=True,
-                        fallback_reason="verified_diagnosis",
+                        fallback_reason="verified_diagnosis" if visible_line else "diagnosis_unconfirmed",
                     )
-                elif not index or (
+                elif visible_line and (
                     f"line {visible_line}" not in advice["message"].lower()
                     and written.replace(" ", "") not in advice["message"].replace(" ", "")
                 ):
@@ -401,7 +402,6 @@ def respond(body: Action):
                     advice["message"],
                     "activity" if advice.get("activity_intro") else advice["source"],
                 )
-                t.open_activity(advice.get("intervention"))
         elif body.action == "edit_reading":
             fresh = Tutor(
                 t.reading, t.image, t.source, t.language, id=t.id, version=t.version
@@ -421,7 +421,7 @@ def respond(body: Action):
                     "activity" if advice.get("activity_intro") else advice["source"],
                 )
                 if advice["source"] in ("groq", "gemini"):
-                    if t.stage != "done":
+                    if t.stage != "done" and advice["intervention"] not in {"next", "roots", "transfer"}:
                         t.open_activity(advice["intervention"])
             else:
                 route(t, advice)

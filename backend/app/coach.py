@@ -184,7 +184,7 @@ def groq_advice(context):
                 "When confusion persists, change method instead of paraphrasing: try a simpler example, "
                 "replay, a visual comparison, a prerequisite exercise or a guided calculation. Stay on the "
                 "verified concept. A binomial square starts with four products before combining like terms. "
-                "Set intent to diagnosis when asked where the mistake is. "
+                "Set intent to diagnosis when asked where the mistake is. Focus on the first verified error, not lines that follow from it. If the evidence is unclear, ask about the preceding line without claiming a mistake. Explain in everyday words, such as putting a number in place of x. "
                 "If verification is uncertain or unsupported, state that honestly and give cautious guidance. "
                 "Set check_activity only for a submitted answer to the current answerable activity, "
                 "or check_roots only for a genuine attempt to submit the original equation's final solutions when roots are available. "
