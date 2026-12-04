@@ -18,3 +18,7 @@ Gemini transcribes the page. The student confirms what they wrote before SymPy c
 The default `TUTOR_ENGINE=legacy` uses the Groq API directly with GPT-OSS 20B. Set `TUTOR_ENGINE=langchain_agent` and restart to try the LangChain and LangGraph tutor, which can request deterministic transition, calculation and rational-root checks. Agent responses can still fail validation. Set `TUTOR_ENGINE=legacy` and restart to roll back. Set `EVALUATOR_MODE=true` locally to inspect provider and tool traces at `/api/sessions/{id}/evaluation`.
 
 Credits include FastAPI, Uvicorn, SymPy, Google Gen AI SDK, LangChain, LangGraph, Pillow, pillow-heif and pypdfium2.
+
+## Handwritten test cases
+
+[Download the original HEIC notebook photos](handwritten-test-cases/) and upload them to RedPen AI to try the handwriting workflow.
