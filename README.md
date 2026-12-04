@@ -2,7 +2,7 @@
 
 RedPen AI is a Class 10 maths tutor. Upload a notebook image or PDF, confirm the transcription, then work through the first verified mistake with the tutor.
 
-[Watch the two-student demo on Google Drive](https://drive.google.com/file/d/1-GgiVwitgzzmZvZLVdkJxUvrwqMxcdAA/view?usp=sharing) or [download the MP4](demo.mp4).
+[Watch the two-student demo on Google Drive](https://drive.google.com/file/d/1-GgiVwitgzzmZvZLVdkJxUvrwqMxcdAA/view?usp=sharing).
 
 ## Run locally
 
